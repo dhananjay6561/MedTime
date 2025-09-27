@@ -1,0 +1,27 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: medtime-backend
+    env: node
+    plan: free
+    buildCommand: "cp backend-package.json package.json && npm install"
+    startCommand: "node server-production.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EMAIL_USER
+        sync: false  # Set this manually in Render dashboard
+      - key: EMAIL_PASS
+        sync: false  # Set this manually in Render dashboard
+      - key: FRONTEND_URL
+        sync: false  # Set this manually after frontend is deployed
+
+  # Frontend Static Site  
+  - type: web
+    name: medtime-frontend
+    env: static
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false  # Set this manually after backend is deployed
