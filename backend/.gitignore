@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.production.local
+
+# Data files
+reminders.json
+
+# Logs
+logs
+*.log
+
+# Runtime files
+pids
+*.pid
+*.seed
